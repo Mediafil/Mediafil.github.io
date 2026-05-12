@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Final Chapter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+#fc-root{background:#0d0a08;min-height:100vh;width:100%;font-family:'Lato',sans-serif;color:#f5ead8;overflow-x:hidden}
+#landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;position:relative;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.95}}
+#title-word{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,50px);font-weight:400;color:#f5ead8;letter-spacing:.08em;margin-bottom:.3rem;opacity:0;animation:fadeUp 1.2s ease .3s forwards}
+#title-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(13px,2.5vw,18px);color:#c4a882;letter-spacing:.15em;margin-bottom:3rem;opacity:0;animation:fadeUp 1.2s ease .7s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#squirrel-btn{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.8rem;background:none;border:none;padding:0;opacity:0;animation:fadeUp 1.2s ease 1.1s forwards;transition:transform .25s}
+#squirrel-btn:hover{transform:scale(1.1) translateY(-4px)}
+.hint-text{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6b5540}
+#story{display:none;padding:0 0 6rem}
+.chapter{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease;max-width:580px;margin:0 auto;padding:4rem 1.5rem;text-align:center}
+.chapter.show{opacity:1;transform:none}
+.scene-wrap{margin:0 auto 2.5rem;width:100%;max-width:460px;border-radius:16px;overflow:hidden}
+.ch-number{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#5a4c38;margin-bottom:.9rem}
+.ch-title{font-family:'Playfair Display',serif;font-size:clamp(20px,4vw,30px);font-weight:400;color:#f0dfc4;margin-bottom:1.3rem;line-height:1.3}
+.ch-body{font-size:clamp(14px,2.2vw,16px);line-height:1.95;color:#a89880;margin-bottom:2rem;font-weight:300}
+.ch-body em{color:#d4b896;font-style:italic}
+.divider{width:36px;height:1px;background:#2e2418;margin:0 auto 1.8rem}
+.next-btn{display:inline-block;padding:11px 30px;border:1px solid #3a2e22;border-radius:999px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a6a54;cursor:pointer;background:none;transition:border-color .3s,color .3s;font-family:'Lato',sans-serif}
+.next-btn:hover{border-color:#c4a882;color:#c4a882}
+.chapter-sep{width:1px;height:50px;background:#1a1208;margin:0 auto}
+#final-chapter{max-width:580px;margin:0 auto;padding:4rem 1.5rem 2rem;text-align:center;opacity:0;transform:translateY(22px);transition:opacity 1.2s ease,transform 1.2s ease}
+#final-chapter.show{opacity:1;transform:none}
+#dream-chapter{max-width:580px;margin:0 auto;padding:4rem 1.5rem 4rem;text-align:center;opacity:0;transform:translateY(22px);transition:opacity 1.2s ease,transform 1.2s ease}
+#dream-chapter.show{opacity:1;transform:none}
+.invitation-card{border:1px solid #3a2e22;border-radius:16px;padding:2.5rem 2rem;background:#100d0a;margin-top:2rem}
+.dream-card{border:1px solid #2e2418;border-radius:16px;padding:3rem 2.2rem;background:#0c0a08;margin-top:2rem;text-align:left}
+.dream-card p{font-size:clamp(14px,2.2vw,16px);line-height:2.1;color:#9a8870;font-weight:300;margin-bottom:1.4rem}
+.dream-card p em{color:#d4b896;font-style:italic}
+.dream-closing{font-family:'Playfair Display',serif;font-size:clamp(16px,3vw,20px);color:#f0dfc4;line-height:1.9;margin-top:2rem;margin-bottom:1.4rem}
+.dream-sig{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:#c4a882;text-align:right;margin-top:1.5rem}
+.inv-top-line{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#5a4c38;margin-bottom:1.4rem}
+.inv-headline{font-family:'Playfair Display',serif;font-size:clamp(18px,3.5vw,26px);color:#f0dfc4;margin-bottom:1.4rem;line-height:1.5}
+.inv-body{font-size:15px;line-height:2.1;color:#9a8870;font-weight:300;margin-bottom:1.4rem}
+.inv-body em{color:#d4b896;font-style:italic}
+.inv-sig{font-family:'Playfair Display',serif;font-style:italic;font-size:16px;color:#c4a882}
+.ornament{color:#3a2e22;font-size:16px;letter-spacing:10px;margin:.8rem 0}
+.diamond-ornament{display:flex;align-items:center;justify-content:center;gap:1rem;margin:2rem 0}
+.diamond-ornament svg{opacity:.5}
+.diamond-ornament .line{flex:1;height:1px;background:#2e2418}
+</style>
+</head>
+<body>
+<div id="fc-root">
+<div class="stars" id="stars-bg"></div>
+
+<div id="landing">
+  <div id="title-word">The Final Chapter</div>
+  <div id="title-sub">a story for you</div>
+  <button id="squirrel-btn" onclick="beginStory()">
+    <svg width="100" height="120" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="98" rx="24" ry="16" fill="#9b6b3a"/>
+      <ellipse cx="50" cy="75" rx="20" ry="21" fill="#b07c45"/>
+      <path d="M32 68 Q28 52 34 46 Q38 42 44 48" fill="#9b6b3a"/>
+      <path d="M68 68 Q72 52 66 46 Q62 42 56 48" fill="#9b6b3a"/>
+      <ellipse cx="36" cy="56" rx="5" ry="7" fill="#c49060"/>
+      <ellipse cx="64" cy="56" rx="5" ry="7" fill="#c49060"/>
+      <ellipse cx="36" cy="54" rx="3" ry="4" fill="#e8b0a0" opacity=".55"/>
+      <ellipse cx="64" cy="54" rx="3" ry="4" fill="#e8b0a0" opacity=".55"/>
+      <circle cx="42" cy="72" r="4.5" fill="#3a1e08"/>
+      <circle cx="58" cy="72" r="4.5" fill="#3a1e08"/>
+      <circle cx="43" cy="71" r="1.8" fill="#fff" opacity=".75"/>
+      <circle cx="59" cy="71" r="1.8" fill="#fff" opacity=".75"/>
+      <ellipse cx="50" cy="80" rx="5.5" ry="3.5" fill="#7a4e28"/>
+      <ellipse cx="50" cy="82" rx="3.5" ry="2" fill="#e8a880"/>
+      <path d="M44 79 Q50 76 56 79" stroke="#5a3818" stroke-width="1" fill="none"/>
+      <ellipse cx="42" cy="67" rx="4" ry="3" fill="#d4a870" opacity=".35"/>
+      <ellipse cx="58" cy="67" rx="4" ry="3" fill="#d4a870" opacity=".35"/>
+      <path d="M62 95 Q82 72 76 48 Q90 68 82 96" fill="#c49060" stroke="#a07840" stroke-width=".8"/>
+      <path d="M62 95 Q84 70 78 46 Q94 66 84 97" fill="#d4aa70" opacity=".45"/>
+    </svg>
+    <span class="hint-text">click her to begin</span>
+  </button>
+</div>
+
+<div id="story">
+
+<!-- CHAPTER 1 -->
+<div class="chapter" id="ch0">
+  <div class="scene-wrap">
+    <svg width="100%" viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg">
+      <rect width="460" height="215" fill="#0b1420"/>
+      <circle cx="70" cy="28" r="1.8" fill="#fff" opacity=".6"/><circle cx="148" cy="14" r="1.2" fill="#fff" opacity=".5"/><circle cx="218" cy="26" r="1" fill="#fff" opacity=".4"/><circle cx="298" cy="11" r="1.5" fill="#fff" opacity=".7"/><circle cx="368" cy="20" r="1" fill="#fff" opacity=".5"/><circle cx="418" cy="38" r="1.3" fill="#fff" opacity=".6"/>
+      <ellipse cx="80" cy="128" rx="55" ry="72" fill="#0c1a0e" opacity=".9"/>
+      <ellipse cx="112" cy="118" rx="40" ry="62" fill="#091208"/>
+      <ellipse cx="378" cy="132" rx="50" ry="68" fill="#0c1a0e" opacity=".9"/>
+      <ellipse cx="398" cy="122" rx="38" ry="58" fill="#091208"/>
+      <rect y="168" width="460" height="47" fill="#180f06"/>
+      <rect y="180" width="460" height="35" fill="#1e1408"/>
+      <rect x="185" y="100" width="90" height="55" rx="6" fill="#1a1030" opacity=".85"/>
+      <rect x="192" y="107" width="76" height="42" rx="4" fill="#0e0820"/>
+      <ellipse cx="230" cy="100" rx="18" ry="6" fill="#2a2040" opacity=".7"/>
+      <circle cx="206" cy="122" r="4" fill="#e87050" opacity=".7"/>
+      <circle cx="218" cy="116" r="3" fill="#5080e8" opacity=".7"/>
+      <circle cx="230" cy="120" r="4" fill="#50c880" opacity=".7"/>
+      <circle cx="242" cy="114" r="3" fill="#e8b030" opacity=".7"/>
+      <circle cx="254" cy="119" r="4" fill="#c050e8" opacity=".7"/>
+      <line x1="200" y1="135" x2="260" y2="135" stroke="#3a3060" stroke-width="2" stroke-linecap="round"/>
+      <line x1="204" y1="141" x2="256" y2="141" stroke="#3a3060" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+      <ellipse cx="320" cy="188" rx="18" ry="12" fill="#9b6b3a"/>
+      <ellipse cx="320" cy="169" rx="16" ry="15" fill="#b07c45"/>
+      <ellipse cx="310" cy="173" rx="7" ry="6" fill="#c49060"/><ellipse cx="330" cy="173" rx="7" ry="6" fill="#c49060"/>
+      <ellipse cx="312" cy="158" rx="5" ry="6.5" fill="#9b6b3a"/><ellipse cx="328" cy="158" rx="5" ry="6.5" fill="#9b6b3a"/>
+      <ellipse cx="312" cy="159" rx="3" ry="4" fill="#e8b0a0" opacity=".6"/><ellipse cx="328" cy="159" rx="3" ry="4" fill="#e8b0a0" opacity=".6"/>
+      <circle cx="314" cy="169" r="4.5" fill="#2a1200"/><circle cx="326" cy="169" r="4.5" fill="#2a1200"/>
+      <circle cx="315" cy="168" r="1.8" fill="#fff" opacity=".8"/><circle cx="327" cy="168" r="1.8" fill="#fff" opacity=".8"/>
+      <ellipse cx="320" cy="177" rx="3" ry="2" fill="#4a2810"/>
+      <path d="M316 179 Q320 182 324 179" stroke="#4a2810" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <path d="M333 184 Q354 165 348 146" stroke="#c49060" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M333 184 Q356 163 350 144" stroke="#d4b070" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+      <ellipse cx="100" cy="188" rx="28" ry="16" fill="#c8813a"/>
+      <ellipse cx="100" cy="183" rx="24" ry="14" fill="#d8913e"/>
+      <ellipse cx="100" cy="174" rx="17" ry="12" fill="#e8a848"/>
+      <ellipse cx="100" cy="154" rx="21" ry="19" fill="#d8913e"/>
+      <ellipse cx="92" cy="141" rx="9" ry="7" fill="#c8813a"/><ellipse cx="108" cy="140" rx="9" ry="7" fill="#c8813a"/>
+      <ellipse cx="100" cy="139" rx="11" ry="6.5" fill="#d8913e"/>
+      <path d="M81 150 Q72 158 76 170 Q80 175 87 172 Q88 163 85 153Z" fill="#b87030"/>
+      <path d="M119 150 Q128 158 124 170 Q120 175 113 172 Q112 163 115 153Z" fill="#b87030"/>
+      <circle cx="92" cy="157" r="5.5" fill="#2a1200"/><circle cx="108" cy="157" r="5.5" fill="#2a1200"/>
+      <circle cx="93.5" cy="155.5" r="2.2" fill="#fff" opacity=".8"/><circle cx="109.5" cy="155.5" r="2.2" fill="#fff" opacity=".8"/>
+      <ellipse cx="100" cy="166" rx="4.5" ry="3" fill="#1a0a00"/>
+      <path d="M94 169 Q100 173 106 169" stroke="#1a0a00" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <rect x="82" y="194" width="9" height="18" rx="4.5" fill="#c8813a"/><rect x="95" y="196" width="9" height="16" rx="4.5" fill="#c8813a"/><rect x="108" y="194" width="9" height="18" rx="4.5" fill="#c8813a"/>
+      <path d="M120 184 Q144 160 140 142" stroke="#d8913e" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M120 184 Q146 158 142 140" stroke="#e8a848" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+      <circle cx="72" cy="130" r="2" fill="#ffe880" opacity=".7"/>
+      <circle cx="60" cy="122" r="1.4" fill="#ffe880" opacity=".5"/>
+      <circle cx="80" cy="118" r="1.6" fill="#ffe880" opacity=".6"/>
+    </svg>
+  </div>
+  <div class="ch-number">chapter one</div>
+  <div class="ch-title">Two Strangers Under the Same Sky</div>
+  <div class="divider"></div>
+  <p class="ch-body">One night, Pippo went to see the squirrel play as a DJ.<br><br>And from the moment she started, <em>he was completely mesmerized.</em><br><br>He wanted to know her. So he did what golden doggies do — he went over, tail wagging, and from that day on, they were friends.<br><br>They didn't plan it. They didn't need to.<br><br>They found each other the way most beautiful things do — without really looking.<br><br>And from that night, something quietly began.</p>
+  <button class="next-btn" onclick="showCh(1)">continue</button>
+</div>
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 2 -->
+<div class="chapter" id="ch1">
+  <div class="scene-wrap">
+    <svg width="100%" viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg">
+      <rect width="460" height="215" fill="#180e06"/>
+      <circle cx="370" cy="40" r="28" fill="#e8b040" opacity=".15"/><circle cx="370" cy="40" r="18" fill="#e8c060" opacity=".22"/><circle cx="370" cy="40" r="10" fill="#ffe880" opacity=".65"/>
+      <circle cx="40" cy="22" r="1.2" fill="#fff" opacity=".4"/><circle cx="110" cy="12" r="1" fill="#fff" opacity=".3"/><circle cx="200" cy="18" r="1.2" fill="#fff" opacity=".4"/>
+      <rect y="172" width="460" height="43" fill="#120a04"/><rect y="186" width="460" height="29" fill="#1a1006"/>
+      <ellipse cx="155" cy="190" rx="30" ry="18" fill="#c8813a"/><ellipse cx="155" cy="185" rx="26" ry="15" fill="#d8913e"/>
+      <ellipse cx="155" cy="176" rx="19" ry="13" fill="#e8a848"/><ellipse cx="155" cy="156" rx="21" ry="19" fill="#d8913e"/>
+      <ellipse cx="147" cy="143" rx="9" ry="7" fill="#c8813a"/><ellipse cx="163" cy="142" rx="9" ry="7" fill="#c8813a"/>
+      <ellipse cx="155" cy="141" rx="11" ry="6.5" fill="#d8913e"/>
+      <path d="M136 152 Q127 160 131 172 Q135 177 142 174 Q143 165 140 155Z" fill="#b87030"/>
+      <path d="M174 152 Q183 160 179 172 Q175 177 168 174 Q167 165 170 155Z" fill="#b87030"/>
+      <circle cx="147" cy="158" r="4.5" fill="#2a1200"/><circle cx="163" cy="158" r="4.5" fill="#2a1200"/>
+      <circle cx="148" cy="157" r="1.8" fill="#fff" opacity=".7"/><circle cx="164" cy="157" r="1.8" fill="#fff" opacity=".7"/>
+      <ellipse cx="155" cy="167" rx="4.5" ry="3" fill="#1a0a00"/>
+      <path d="M149 170 Q155 174 161 170" stroke="#1a0a00" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <rect x="136" y="196" width="9" height="16" rx="4.5" fill="#c8813a"/><rect x="149" y="198" width="9" height="14" rx="4.5" fill="#c8813a"/><rect x="162" y="196" width="9" height="16" rx="4.5" fill="#c8813a"/>
+      <path d="M174 188 Q194 170 190 155" stroke="#d8913e" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M174 188 Q196 168 192 153" stroke="#e8a848" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+      <ellipse cx="284" cy="194" rx="16" ry="12" fill="#9b6b3a"/><ellipse cx="284" cy="175" rx="16" ry="15" fill="#b07c45"/>
+      <ellipse cx="274" cy="179" rx="7" ry="6" fill="#c49060"/><ellipse cx="294" cy="179" rx="7" ry="6" fill="#c49060"/>
+      <ellipse cx="276" cy="164" rx="5" ry="6.5" fill="#9b6b3a"/><ellipse cx="292" cy="164" rx="5" ry="6.5" fill="#9b6b3a"/>
+      <ellipse cx="276" cy="165" rx="3" ry="4" fill="#e8b0a0" opacity=".6"/><ellipse cx="292" cy="165" rx="3" ry="4" fill="#e8b0a0" opacity=".6"/>
+      <circle cx="278" cy="175" r="4.5" fill="#2a1200"/><circle cx="290" cy="175" r="4.5" fill="#2a1200"/>
+      <circle cx="279" cy="174" r="1.8" fill="#fff" opacity=".8"/><circle cx="291" cy="174" r="1.8" fill="#fff" opacity=".8"/>
+      <ellipse cx="284" cy="183" rx="3" ry="2" fill="#4a2810"/>
+      <path d="M280 185 Q284 188 288 185" stroke="#4a2810" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <path d="M297 190 Q318 171 312 151" stroke="#c49060" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M297 190 Q320 169 314 149" stroke="#d4b070" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+      <circle cx="220" cy="152" r="8" fill="#e87050" opacity=".18"/><circle cx="220" cy="152" r="5" fill="#e87050" opacity=".45"/><circle cx="220" cy="152" r="2.8" fill="#e87050" opacity=".9"/>
+      <circle cx="206" cy="142" r="3" fill="#e87050" opacity=".35"/><circle cx="234" cy="145" r="2.5" fill="#e87050" opacity=".35"/>
+    </svg>
+  </div>
+  <div class="ch-number">chapter two</div>
+  <div class="ch-title">The Warmth Between Them</div>
+  <div class="divider"></div>
+  <p class="ch-body">Slowly — the way real things grow — they fell in love.<br><br>Not all at once. But in small moments. In music shared, in laughter that surprised them both, in the quiet comfort of simply being near each other.<br><br>She felt safe. He felt alive. And somewhere in between, <em>the squirrel chose her doggie.</em><br><br>He became hers. She became his. And that felt like the most natural thing in the world.</p>
+  <button class="next-btn" onclick="showCh(2)">continue</button>
+</div>
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 3 -->
+<div class="chapter" id="ch2">
+  <div class="scene-wrap">
+    <svg width="100%" viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg">
+      <rect width="460" height="215" fill="#0c1018"/>
+      <ellipse cx="100" cy="46" rx="88" ry="36" fill="#28333f"/><ellipse cx="135" cy="38" rx="65" ry="30" fill="#2e3a46"/>
+      <ellipse cx="340" cy="50" rx="95" ry="40" fill="#28333f"/><ellipse cx="368" cy="42" rx="70" ry="32" fill="#2e3a46"/>
+      <line x1="68" y1="82" x2="62" y2="100" stroke="#6080a0" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+      <line x1="90" y1="84" x2="84" y2="102" stroke="#6080a0" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+      <line x1="112" y1="82" x2="106" y2="100" stroke="#6080a0" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+      <line x1="294" y1="86" x2="288" y2="104" stroke="#6080a0" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+      <line x1="318" y1="84" x2="312" y2="102" stroke="#6080a0" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+      <line x1="342" y1="88" x2="336" y2="106" stroke="#6080a0" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+      <rect y="174" width="460" height="41" fill="#0e1410"/><rect y="188" width="460" height="27" fill="#121810"/>
+      <ellipse cx="110" cy="190" rx="28" ry="16" fill="#a06828"/><ellipse cx="110" cy="185" rx="24" ry="14" fill="#b07430"/>
+      <ellipse cx="110" cy="176" rx="17" ry="12" fill="#c08035"/><ellipse cx="110" cy="157" rx="20" ry="18" fill="#b07430"/>
+      <ellipse cx="102" cy="145" rx="9" ry="7" fill="#a06828"/><ellipse cx="118" cy="144" rx="9" ry="7" fill="#a06828"/>
+      <path d="M92 154 Q83 162 87 174 Q91 179 98 176 Q99 167 96 157Z" fill="#906020"/>
+      <path d="M128 154 Q137 162 133 174 Q129 179 122 176 Q121 167 124 157Z" fill="#906020"/>
+      <circle cx="103" cy="160" r="4.5" fill="#2a1200"/><circle cx="117" cy="160" r="4.5" fill="#2a1200"/>
+      <circle cx="104" cy="159" r="1.6" fill="#fff" opacity=".45"/><circle cx="118" cy="159" r="1.6" fill="#fff" opacity=".45"/>
+      <ellipse cx="110" cy="169" rx="4.5" ry="3" fill="#1a0a00"/>
+      <rect x="93" y="196" width="9" height="16" rx="4" fill="#a06828"/><rect x="106" y="198" width="9" height="14" rx="4" fill="#a06828"/><rect x="119" y="196" width="9" height="16" rx="4" fill="#a06828"/>
+      <path d="M136 186 Q146 192 142 200" stroke="#a06828" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="348" cy="193" rx="15" ry="11" fill="#7a5028"/><ellipse cx="348" cy="175" rx="14" ry="13" fill="#8a6030"/>
+      <ellipse cx="340" cy="179" rx="6" ry="5" fill="#a87848"/><ellipse cx="356" cy="179" rx="6" ry="5" fill="#a87848"/>
+      <ellipse cx="341" cy="165" rx="4.5" ry="5.5" fill="#7a5028"/><ellipse cx="355" cy="165" rx="4.5" ry="5.5" fill="#7a5028"/>
+      <circle cx="342" cy="175" r="4" fill="#2a1200"/><circle cx="354" cy="175" r="4" fill="#2a1200"/>
+      <circle cx="343" cy="174" r="1.5" fill="#fff" opacity=".5"/><circle cx="355" cy="174" r="1.5" fill="#fff" opacity=".5"/>
+      <path d="M360 189 Q380 172 374 154" stroke="#a07840" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <line x1="148" y1="190" x2="318" y2="190" stroke="#1e2a38" stroke-width="1" stroke-dasharray="8,6"/>
+    </svg>
+  </div>
+  <div class="ch-number">chapter three</div>
+  <div class="ch-title">When the Storms Came</div>
+  <div class="divider"></div>
+  <p class="ch-body">This part is hard to tell. But it deserves honesty.<br><br>The doggie lost his way. He lied. He acted without thinking, without care for what it would cost her. And the squirrel — his squirrel — was hurt. Really hurt.<br><br>Irresponsible choices made a mess of something precious. The distance between them grew heavy with disappointment.<br><br><em>She deserved better. And somewhere deep down, he knew it.</em><br><br>But even in the wreckage — the love never actually left. It just went quiet, waiting to be asked back in.</p>
+  <button class="next-btn" onclick="showCh(3)">continue</button>
+</div>
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 4 -->
+<div class="chapter" id="ch3">
+  <div class="scene-wrap">
+    <svg width="100%" viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg">
+      <rect width="460" height="215" fill="#100c08"/>
+      <circle cx="230" cy="230" r="160" fill="#1e1006" opacity=".7"/>
+      <circle cx="230" cy="210" r="58" fill="#e8a040" opacity=".09"/>
+      <circle cx="230" cy="200" r="30" fill="#ffe080" opacity=".17"/>
+      <circle cx="230" cy="194" r="15" fill="#ffe080" opacity=".42"/>
+      <rect y="174" width="460" height="41" fill="#120e06"/><rect y="188" width="460" height="27" fill="#1a1408"/>
+      <ellipse cx="172" cy="190" rx="30" ry="18" fill="#c8813a"/><ellipse cx="172" cy="185" rx="26" ry="15" fill="#d8913e"/>
+      <ellipse cx="172" cy="176" rx="19" ry="13" fill="#e8a848"/><ellipse cx="172" cy="156" rx="21" ry="19" fill="#d8913e"/>
+      <ellipse cx="164" cy="143" rx="9" ry="7" fill="#c8813a"/><ellipse cx="180" cy="142" rx="9" ry="7" fill="#c8813a"/>
+      <ellipse cx="172" cy="141" rx="11" ry="6.5" fill="#d8913e"/>
+      <path d="M153 153 Q144 161 148 173 Q152 178 159 175 Q160 166 157 156Z" fill="#b87030"/>
+      <path d="M191 153 Q200 161 196 173 Q192 178 185 175 Q184 166 187 156Z" fill="#b87030"/>
+      <circle cx="164" cy="159" r="4.5" fill="#2a1200"/><circle cx="180" cy="159" r="4.5" fill="#2a1200"/>
+      <circle cx="165" cy="158" r="1.8" fill="#fff" opacity=".7"/><circle cx="181" cy="158" r="1.8" fill="#fff" opacity=".7"/>
+      <ellipse cx="172" cy="168" rx="4.5" ry="3" fill="#1a0a00"/>
+      <path d="M166 171 Q172 175 178 171" stroke="#1a0a00" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <rect x="153" y="196" width="9" height="16" rx="4.5" fill="#c8813a"/><rect x="166" y="198" width="9" height="14" rx="4.5" fill="#c8813a"/><rect x="179" y="196" width="9" height="16" rx="4.5" fill="#c8813a"/>
+      <path d="M200 188 Q220 169 216 153" stroke="#d8913e" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M200 188 Q222 167 218 151" stroke="#e8a848" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+      <rect x="138" y="172" width="20" height="15" rx="3" fill="#1a1030"/>
+      <rect x="138" y="172" width="20" height="7" rx="2" fill="#2a2045"/>
+      <rect x="145" y="169" width="6" height="4" rx="1" fill="#1a1030"/>
+      <circle cx="148" cy="179" r="4" fill="#f0f8ff" opacity=".9"/>
+      <polygon points="148,175 144,179 148,183 152,179" fill="#e0f0ff" opacity=".85"/>
+      <polygon points="148,175 152,179 148,177" fill="#fff" opacity=".6"/>
+      <line x1="148" y1="172" x2="148" y2="170" stroke="#e8f4ff" stroke-width="1" opacity=".8"/>
+      <line x1="152" y1="174" x2="153" y2="172" stroke="#e8f4ff" stroke-width="1" opacity=".7"/>
+      <line x1="144" y1="174" x2="143" y2="172" stroke="#e8f4ff" stroke-width="1" opacity=".7"/>
+      <ellipse cx="355" cy="192" rx="15" ry="11" fill="#7a5028"/><ellipse cx="355" cy="174" rx="14" ry="13" fill="#8a6030"/>
+      <ellipse cx="347" cy="178" rx="6" ry="5" fill="#a87848"/><ellipse cx="363" cy="178" rx="6" ry="5" fill="#a87848"/>
+      <ellipse cx="348" cy="164" rx="4.5" ry="5.5" fill="#7a5028"/><ellipse cx="362" cy="164" rx="4.5" ry="5.5" fill="#7a5028"/>
+      <circle cx="349" cy="174" r="4" fill="#2a1200"/><circle cx="361" cy="174" r="4" fill="#2a1200"/>
+      <circle cx="350" cy="173" r="1.5" fill="#fff" opacity=".6"/><circle cx="362" cy="173" r="1.5" fill="#fff" opacity=".6"/>
+      <path d="M367 188 Q386 170 380 152" stroke="#a07840" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <line x1="210" y1="188" x2="326" y2="188" stroke="#2a2418" stroke-width="1" stroke-dasharray="8,6"/>
+    </svg>
+  </div>
+  <div class="ch-number">chapter four</div>
+  <div class="ch-title">The Weight of Missing Her</div>
+  <div class="divider"></div>
+  <p class="ch-body">Being apart is the hardest thing Pippo has ever felt.<br><br>He sits with his regret quietly. No excuses. Just the truth of how much he misses his squirrel — her laugh, her warmth, the way everything felt right when she was near.<br><br>So Pippo did something. <em>He bought a diamond ring.</em><br><br>Because words can be broken — but a diamond is the hardest thing in the world. It cannot be destroyed.<br><br>He put his heart and his promise inside the stone. The promise to stay. To be loyal. To never lose his path again.<br><br>And he holds a dream — to go back to where it all began. Italy, 2023. To start fresh with everything learned and everything kept. A safe, warm, focused life. The two of them — <em>together, properly this time.</em></p>
+  <button class="next-btn" onclick="showFinal()">the final chapter</button>
+</div>
+<div class="chapter-sep"></div>
+
+<!-- FINAL CHAPTER -->
+<div id="final-chapter">
+  <div class="scene-wrap">
+    <svg width="100%" viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
+      <rect width="460" height="175" fill="#87ceeb"/>
+      <rect width="460" height="80" fill="#a8d8f0" opacity=".5"/>
+      <circle cx="230" cy="30" r="52" fill="#fffde0" opacity=".6"/><circle cx="230" cy="30" r="36" fill="#fffacc" opacity=".7"/><circle cx="230" cy="30" r="22" fill="#fff5a0" opacity=".85"/>
+      <ellipse cx="70" cy="55" rx="42" ry="22" fill="#fff" opacity=".75"/><ellipse cx="100" cy="48" rx="30" ry="18" fill="#fff" opacity=".75"/>
+      <ellipse cx="380" cy="48" rx="40" ry="20" fill="#fff" opacity=".75"/><ellipse cx="405" cy="42" rx="28" ry="16" fill="#fff" opacity=".75"/>
+      <ellipse cx="28" cy="80" rx="18" ry="60" fill="#2d6a2d" opacity=".85"/><ellipse cx="28" cy="56" rx="22" ry="28" fill="#3a8a3a" opacity=".9"/>
+      <ellipse cx="20" cy="48" rx="16" ry="22" fill="#4aaa4a" opacity=".8"/><ellipse cx="36" cy="44" rx="14" ry="20" fill="#3a8a3a" opacity=".8"/>
+      <ellipse cx="432" cy="82" rx="18" ry="58" fill="#2d6a2d" opacity=".85"/><ellipse cx="432" cy="58" rx="22" ry="26" fill="#3a8a3a" opacity=".9"/>
+      <ellipse cx="424" cy="50" rx="14" ry="20" fill="#4aaa4a" opacity=".8"/><ellipse cx="440" cy="46" rx="14" ry="18" fill="#3a8a3a" opacity=".8"/>
+      <ellipse cx="60" cy="90" rx="12" ry="42" fill="#2d6a2d" opacity=".7"/><ellipse cx="60" cy="72" rx="16" ry="20" fill="#3a8a3a" opacity=".8"/>
+      <ellipse cx="400" cy="88" rx="12" ry="40" fill="#2d6a2d" opacity=".7"/><ellipse cx="400" cy="70" rx="16" ry="18" fill="#3a8a3a" opacity=".8"/>
+      <rect y="150" width="460" height="80" fill="#2e8bc0"/>
+      <rect y="150" width="460" height="12" fill="#5aacdc" opacity=".5"/>
+      <path d="M0 158 Q57 151 115 158 Q172 165 230 158 Q287 151 345 158 Q402 165 460 158" stroke="#7cc4e8" stroke-width="1.2" fill="none" opacity=".5"/>
+      <ellipse cx="230" cy="158" rx="230" ry="22" fill="#e8d090"/>
+      <line x1="186" y1="144" x2="186" y2="162" stroke="#5a3818" stroke-width="2"/>
+      <path d="M155 144 Q186 128 217 144 Z" fill="#cc2820" opacity=".85"/>
+      <path d="M155 144 Q170 136 186 144" fill="#fff" opacity=".3"/>
+      <rect x="82" y="96" width="22" height="48" rx="2" fill="#d4b888" opacity=".6"/><rect x="88" y="90" width="10" height="10" rx="1" fill="#d4b888" opacity=".6"/>
+      <rect x="355" y="98" width="22" height="46" rx="2" fill="#d4b888" opacity=".6"/><rect x="361" y="92" width="10" height="10" rx="1" fill="#d4b888" opacity=".6"/>
+      <ellipse cx="200" cy="173" rx="28" ry="16" fill="#c8813a"/><ellipse cx="200" cy="168" rx="24" ry="13" fill="#d8913e"/>
+      <ellipse cx="200" cy="160" rx="17" ry="11" fill="#e8a848"/><ellipse cx="200" cy="141" rx="21" ry="19" fill="#d8913e"/>
+      <ellipse cx="192" cy="128" rx="9" ry="7" fill="#c8813a"/><ellipse cx="208" cy="127" rx="9" ry="7" fill="#c8813a"/>
+      <ellipse cx="200" cy="126" rx="11" ry="6.5" fill="#d8913e"/>
+      <path d="M181 142 Q172 150 176 162 Q180 167 187 164 Q188 155 185 145Z" fill="#b87030"/>
+      <path d="M219 142 Q228 150 224 162 Q220 167 213 164 Q212 155 215 145Z" fill="#b87030"/>
+      <circle cx="192" cy="145" r="4.5" fill="#2a1200"/><circle cx="208" cy="145" r="4.5" fill="#2a1200"/>
+      <circle cx="193" cy="144" r="1.8" fill="#fff" opacity=".7"/><circle cx="209" cy="144" r="1.8" fill="#fff" opacity=".7"/>
+      <ellipse cx="200" cy="154" rx="4.5" ry="3" fill="#1a0a00"/>
+      <path d="M194 157 Q200 161 206 157" stroke="#1a0a00" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M218 168 Q236 151 232 137" stroke="#d8913e" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M218 168 Q238 149 234 135" stroke="#e8a848" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+      <ellipse cx="268" cy="176" rx="16" ry="12" fill="#9b6b3a"/><ellipse cx="268" cy="157" rx="16" ry="15" fill="#b07c45"/>
+      <ellipse cx="258" cy="161" rx="7" ry="6" fill="#c49060"/><ellipse cx="278" cy="161" rx="7" ry="6" fill="#c49060"/>
+      <ellipse cx="260" cy="146" rx="5" ry="6.5" fill="#9b6b3a"/><ellipse cx="276" cy="146" rx="5" ry="6.5" fill="#9b6b3a"/>
+      <ellipse cx="260" cy="147" rx="3" ry="4" fill="#e8b0a0" opacity=".6"/><ellipse cx="276" cy="147" rx="3" ry="4" fill="#e8b0a0" opacity=".6"/>
+      <circle cx="262" cy="157" r="4.5" fill="#2a1200"/><circle cx="274" cy="157" r="4.5" fill="#2a1200"/>
+      <circle cx="263" cy="156" r="1.8" fill="#fff" opacity=".8"/><circle cx="275" cy="156" r="1.8" fill="#fff" opacity=".8"/>
+      <ellipse cx="268" cy="165" rx="3" ry="2" fill="#4a2810"/>
+      <path d="M264 167 Q268 170 272 167" stroke="#4a2810" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <path d="M281 172 Q300 153 294 135" stroke="#c49060" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M281 172 Q302 151 296 133" stroke="#d4b070" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+      <circle cx="234" cy="124" r="5" fill="#e87050" opacity=".85"/>
+      <circle cx="222" cy="114" r="3" fill="#e87050" opacity=".45"/><circle cx="246" cy="117" r="3" fill="#e87050" opacity=".45"/>
+    </svg>
+  </div>
+  <div class="ch-number">the final chapter</div>
+  <div class="ch-title">A Dream He Never Let Go</div>
+  <div class="divider"></div>
+  <div class="invitation-card">
+    <div class="inv-top-line">from Filippo, your doggie</div>
+    <div class="ornament">&#8212; &ensp; &#10022; &ensp; &#8212;</div>
+    <div class="inv-headline">Filippo has a dream he has never given up on.<br>It is the dream of spending our lives together — forever.</div>
+    <div class="ornament">&#8212; &ensp; &#10022; &ensp; &#8212;</div>
+    <p class="inv-body">We've been through a lot, you and I.<br><br>Not the easy kind of a lot. The real kind — where things broke and hurt and mattered.<br><br>But the dream never left. <em>Not once.</em><br><br>A life together — mature, responsible, without compromise. No more mistakes. No more losing the path. A focused, healthy life where we show up for each other completely. Where we support each other. Where we complement each other.<br><br>Not a perfect life. But an honest one. A real one.<br><br><em>The kind where the doggie stays. Always.</em><br><br>Italy, 2023 — that is where this story started.<br>I want to go back. I want to begin again, from the best parts.<br><br>Will you let him try?</p>
+    <div class="ornament">&#8212; &ensp; &#10022; &ensp; &#8212;</div>
+    <div class="inv-sig">— Filippo, your golden doggie</div>
+  </div>
+  <div style="text-align:center;margin-top:3rem">
+    <button class="next-btn" onclick="showDream()">my plan &amp; dream →</button>
+  </div>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- MY PLAN & DREAM -->
+<div id="dream-chapter">
+  <div class="ch-number">one last thing</div>
+  <div class="ch-title">My Plan &amp; Dream</div>
+  <div class="divider"></div>
+  <div class="dream-card">
+    <p>I have this dream.<br><br>My dream for a future together — in harmony and in peace.</p>
+    <p>I come home from work in the evening, and you too. We both had a long day. We ask each other how it was.<br><br><em>I give you a long hug, and make sure you're okay.</em><br><br>Then you will be hungry — and before you get hangry, I want to cook something for you. Then we have a glass of wine and talk, or watch a movie. Then we make love.<br><br>So passionate. Like only we know how to do it together. No one else.<br><br><em>We melt our bodies and souls. We love. We sleep.</em></p>
+    <p>Next day we wake up. I give you a kiss, and we prepare for our day.</p>
+    <div class="diamond-ornament">
+      <div class="line"></div>
+      <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="9,1 17,7 9,17 1,7" fill="none" stroke="#c4a882" stroke-width="1"/>
+        <polygon points="9,1 17,7 9,8 1,7" fill="#c4a882" opacity=".3"/>
+      </svg>
+      <div class="line"></div>
+    </div>
+    <p>Haemini — inside the diamond there is a dream and a promise.<br><br>A dream of a mature and healthy relationship with you. Despite our past and my mistakes. It is my dream. My deep dream, the one I hold closest to my heart.</p>
+    <p>I don't want much from life.<br><br><em>I just want to spend it with you.</em></p>
+    <p>Forever.<br><br>Until I die, I want to hold your hand and listen to you — really listen to what you say and feel. And you the other way around too. I know it's possible.<br><br>I know I damaged it so bad. I know I was a fool. But I am learning and I am reflecting.<br><br><em>My dream is to become a person that you are proud of.</em><br><br>I want you to tell your friends and family that I am your man — your only good, mature man. I will do anything for it.</p>
+    <p>I want to call you my wife.<br>And hopefully make a beautiful baby with you.<br>I want to build a home with you.<br><br>Just me and you.<br><br><em>Because you are the love of my life.</em><br><br>And that is why I bought a diamond ring for you — to fully and properly show you that I mean it.</p>
+    <div class="diamond-ornament">
+      <div class="line"></div>
+      <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="9,1 17,7 9,17 1,7" fill="none" stroke="#c4a882" stroke-width="1"/>
+        <polygon points="9,1 17,7 9,8 1,7" fill="#c4a882" opacity=".3"/>
+      </svg>
+      <div class="line"></div>
+    </div>
+    <div class="dream-closing">The Final Chapter.<br><br>I adore you.</div>
+    <div class="dream-sig">Your Pongo 🐾</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+(function(){
+  const bg=document.getElementById('stars-bg');
+  for(let i=0;i<90;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const sz=Math.random()*2+.8;
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+(Math.random()*100)+'%;left:'+(Math.random()*100)+'%;--d:'+(2+Math.random()*4)+'s;animation-delay:'+(Math.random()*5)+'s';
+    bg.appendChild(s);
+  }
+  window.beginStory=function(){
+    document.getElementById('landing').style.display='none';
+    document.getElementById('story').style.display='block';
+    setTimeout(function(){showCh(0)},80);
+  };
+  window.showCh=function(n){
+    var el=document.getElementById('ch'+n);
+    if(!el)return;
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){el.classList.add('show')},220);
+  };
+  window.showFinal=function(){
+    var el=document.getElementById('final-chapter');
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){el.classList.add('show')},220);
+  };
+  window.showDream=function(){
+    var el=document.getElementById('dream-chapter');
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){el.classList.add('show')},220);
+  };
+})();
+</script>
+</body>
+</html>
